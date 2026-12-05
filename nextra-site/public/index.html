@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nextra – All-Rounder AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#f4f6fa;--panel:#ffffff;--side:#0f1b33;--side-text:#c9d3e8;--side-muted:#7f8ca8;--side-hover:#1a2a4a;
+--text:#14203a;--muted:#5d6b86;--line:#e2e7f0;--accent:#2f5bea;--accent-hover:#2349c9;--accent-soft:#e8eeff;--on-accent:#fff;
+--user:#2f5bea;--user-text:#fff;--code:#0f1b33;--code-text:#e6ecfa;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1424;--panel:#141d33;--side:#0a101e;--side-hover:#16213a;--text:#e8edf8;--muted:#93a0bc;--line:#243050;--accent:#6e8cff;--accent-hover:#8aa3ff;--accent-soft:#1c2a52;--on-accent:#0b1226;--user:#2f5bea;--user-text:#fff;--code:#0a101e;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0d1424;--panel:#141d33;--side:#0a101e;--side-hover:#16213a;--text:#e8edf8;--muted:#93a0bc;--line:#243050;--accent:#6e8cff;--accent-hover:#8aa3ff;--accent-soft:#1c2a52;--on-accent:#0b1226;--user:#2f5bea;--user-text:#fff;--code:#0a101e;--err:#ff8a80}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);display:flex;font-size:15px;line-height:1.6}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Sidebar */
+aside{width:264px;flex:none;background:var(--side);color:var(--side-text);display:flex;flex-direction:column;padding:18px 14px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#2f5bea,#7a5cff);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px}
+.brand b{font-size:1.15rem;color:#fff;letter-spacing:.2px}
+.newchat{display:flex;align-items:center;gap:8px;width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2a3a5e;background:transparent;color:#fff;font-weight:600;cursor:pointer;font-size:.92rem}
+.newchat:hover{background:var(--side-hover)}
+aside h2{font-size:.78rem;font-weight:600;color:var(--side-muted);margin:22px 8px 8px}
+.tools{display:flex;flex-direction:column;gap:2px}
+.tool{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;border:0;background:transparent;color:var(--side-text);cursor:pointer;text-align:left;font-size:.92rem}
+.tool:hover{background:var(--side-hover);color:#fff}
+.tool span.i{width:22px;text-align:center}
+.foot{margin-top:auto;font-size:.8rem;color:var(--side-muted);padding:12px 8px 0;border-top:1px solid #1f2d4d}
+
+/* Main */
+main{flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.top{display:none;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.top .brand{padding:0}.top .brand b{color:var(--text)}
+.top .newchat{width:auto;color:var(--text);border-color:var(--line);padding:8px 12px}
+.top .newchat:hover{background:var(--accent-soft)}
+#scroll{flex:1;overflow-y:auto;scroll-behavior:smooth}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 12px}
+
+/* Welcome */
+.hello{padding:7vh 0 10px}
+.hello h1{font-size:clamp(1.7rem,4vw,2.3rem);line-height:1.2;margin:0 0 10px;font-weight:800;letter-spacing:-.4px}
+.hello p{margin:0 0 26px;color:var(--muted);max-width:52ch}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--text);transition:border-color .15s,background .15s}
+.card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.card b{display:block;font-size:.95rem;margin-bottom:2px}
+.card span{color:var(--muted);font-size:.86rem}
+
+/* Messages */
+.m{display:flex;gap:12px;margin:0 0 22px}
+.av{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.m.ai .av{background:linear-gradient(135deg,#2f5bea,#7a5cff);color:#fff}
+.m.me{flex-direction:row-reverse}
+.m.me .av{background:var(--accent-soft);color:var(--accent)}
+.body{min-width:0;max-width:calc(100% - 46px)}
+.m.me .body{background:var(--user);color:var(--user-text);padding:10px 15px;border-radius:16px 4px 16px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.ai .body{padding-top:3px;overflow-wrap:anywhere;flex:1}
+.body p{margin:0 0 .8em}.body p:last-child{margin-bottom:0}
+.body ul,.body ol{margin:.3em 0 .9em;padding-left:1.4em}
+.body h3,.body h4{margin:1em 0 .4em;line-height:1.3}
+.body code{background:var(--accent-soft);padding:1px 6px;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+.pre{background:var(--code);border-radius:12px;margin:.6em 0 1em;overflow:hidden}
+.pre .bar{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 6px 14px;color:#8fa0c4;font-size:.78rem;border-bottom:1px solid #1f2d4d}
+.pre .bar button{background:transparent;border:0;color:#b8c5e6;cursor:pointer;font-size:.78rem;padding:4px 8px;border-radius:6px}
+.pre .bar button:hover{background:#1f2d4d}
+.pre pre{margin:0;padding:12px 14px;overflow-x:auto}
+.pre pre code{background:none;padding:0;color:var(--code-text);font-size:.85rem}
+.err{color:var(--err)}
+.dots{display:inline-flex;gap:4px;padding:8px 0}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite ease-in-out}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.dots i{animation:none;opacity:.6}#scroll{scroll-behavior:auto}}
+
+/* Composer */
+.composer{padding:8px 20px 14px}
+.box{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 8px 8px 16px;box-shadow:0 2px 12px rgba(15,27,51,.06)}
+.box:focus-within{border-color:var(--accent)}
+textarea{flex:1;border:0;outline:0;resize:none;background:transparent;color:var(--text);font:inherit;padding:8px 0;max-height:160px}
+textarea::placeholder{color:var(--muted)}
+.send{width:40px;height:40px;border:0;border-radius:11px;background:var(--accent);color:var(--on-accent);cursor:pointer;display:grid;place-items:center;flex:none}
+.send:hover{background:var(--accent-hover)}
+.send:disabled{opacity:.4;cursor:default}
+.note{text-align:center;color:var(--muted);font-size:.76rem;margin:8px 0 0}
+
+@media (max-width:820px){
+aside{display:none}.top{display:flex}
+.cards{grid-template-columns:1fr}.wrap{padding:18px 14px 8px}.composer{padding:6px 12px 10px}.hello{padding-top:3vh}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo">N</div><b>Nextra</b></div>
+  <button class="newchat" id="new1">＋ New chat</button>
+  <h2>What can I help with?</h2>
+  <div class="tools" id="tools"></div>
+  <div class="foot">Nextra can make mistakes. Check important information.</div>
+</aside>
+<main>
+  <div class="top"><div class="brand"><div class="logo">N</div><b>Nextra</b></div><button class="newchat" id="new2">＋ New chat</button></div>
+  <div id="scroll"><div class="wrap" id="feed">
+    <div class="hello" id="hello">
+      <h1>How can I help you today?</h1>
+      <p>I’m Nextra, an all-rounder AI. Ask me to write, code, learn, plan, translate, or think through a problem.</p>
+      <div class="cards" id="cards"></div>
+    </div>
+  </div></div>
+  <div class="composer">
+    <div class="box">
+      <textarea id="inp" rows="1" placeholder="Message Nextra" aria-label="Message Nextra"></textarea>
+      <button class="send" id="btn" aria-label="Send message"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+    <p class="note">Press Enter to send, Shift+Enter for a new line.</p>
+  </div>
+</main>
+<script>
+var PROMPTS = [
+ ["✍️","Write","Write a professional email asking for a meeting","Draft emails, essays and posts"],
+ ["💻","Code","Help me write a Python program to track my expenses","Build, debug and explain code"],
+ ["🎓","Learn","Explain how neural networks work in simple words","Understand any topic step by step"],
+ ["🗓️","Plan","Make a 4-week study plan for me","Schedules, goals and strategies"],
+ ["🌐","Translate","Translate this into Hindi and English: Good morning, how are you?","Between any languages"],
+ ["💡","Ideas","Give me 5 business ideas I can start with low cost","Brainstorm and decide"]
+];
+var feed = document.getElementById("feed"), scrollEl = document.getElementById("scroll"), inp = document.getElementById("inp"),
+    btn = document.getElementById("btn"), hello = document.getElementById("hello");
+var convo = [], busy = false;
+
+PROMPTS.forEach(function(p){
+  var c = document.createElement("button"); c.className = "card";
+  var b = document.createElement("b"); b.textContent = p[0] + " " + p[1];
+  var s = document.createElement("span"); s.textContent = p[3];
+  c.appendChild(b); c.appendChild(s); c.onclick = function(){ send(p[2]); };
+  document.getElementById("cards").appendChild(c);
+  var t = document.createElement("button"); t.className = "tool";
+  t.innerHTML = '<span class="i">' + p[0] + '</span>';
+  var l = document.createElement("span"); l.textContent = p[1]; t.appendChild(l);
+  t.onclick = function(){ send(p[2]); };
+  document.getElementById("tools").appendChild(t);
+});
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function inline(s){
+  return s.replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>");
+}
+function md(text){
+  var parts = text.split(/```/), html = "";
+  for(var i=0;i<parts.length;i++){
+    if(i%2===1){
+      var nl = parts[i].indexOf("\n"), lang = nl>-1 ? parts[i].slice(0,nl).trim() : "", code = nl>-1 ? parts[i].slice(nl+1) : parts[i];
+      html += '<div class="pre"><div class="bar"><span>' + esc(lang||"code") + '</span><button data-copy>Copy</button></div><pre><code>' + esc(code.replace(/\n$/,"")) + '</code></pre></div>';
+    } else {
+      var lines = esc(parts[i]).split("\n"), list = null, para = [];
+      var flush = function(){ if(para.length){ html += "<p>" + inline(para.join("<br>")) + "</p>"; para = []; } };
+      var close = function(){ if(list){ html += "</" + list + ">"; list = null; } };
+      lines.forEach(function(ln){
+        var h = ln.match(/^#{1,4}\s+(.*)/), ul = ln.match(/^\s*[-*]\s+(.*)/), ol = ln.match(/^\s*\d+[.)]\s+(.*)/);
+        if(h){ flush(); close(); html += "<h3>" + inline(h[1]) + "</h3>"; }
+        else if(ul || ol){ flush(); var t = ul ? "ul" : "ol"; if(list !== t){ close(); html += "<" + t + ">"; list = t; } html += "<li>" + inline((ul||ol)[1]) + "</li>"; }
+        else if(!ln.trim()){ flush(); close(); }
+        else { close(); para.push(ln); }
+      });
+      flush(); close();
+    }
+  }
+  return html;
+}
+function addMsg(role, text){
+  var m = document.createElement("div"); m.className = "m " + (role === "user" ? "me" : "ai");
+  var av = document.createElement("div"); av.className = "av"; av.textContent = role === "user" ? "You" : "N";
+  var body = document.createElement("div"); body.className = "body";
+  if(role === "user"){ body.textContent = text; } else { body.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>'; }
+  m.appendChild(av); m.appendChild(body); feed.appendChild(m); scrollEl.scrollTop = scrollEl.scrollHeight;
+  return body;
+}
+feed.addEventListener("click", function(e){
+  var b = e.target.closest("[data-copy]"); if(!b) return;
+  var code = b.closest(".pre").querySelector("code").textContent;
+  try{ navigator.clipboard.writeText(code).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy"; }, 1500); }); }catch(x){}
+});
+function reset(){
+  if(busy) return; convo = [];
+  Array.prototype.slice.call(feed.querySelectorAll(".m")).forEach(function(n){ n.remove(); });
+  hello.style.display = ""; inp.value = ""; grow(); inp.focus();
+}
+document.getElementById("new1").onclick = reset; document.getElementById("new2").onclick = reset;
+function grow(){ inp.style.height = "auto"; inp.style.height = Math.min(inp.scrollHeight,160) + "px"; }
+inp.addEventListener("input", grow);
+
+async function send(preset){
+  var text = (typeof preset === "string" ? preset : inp.value).trim();
+  if(!text || busy) return;
+  busy = true; btn.disabled = true; inp.value = ""; grow(); hello.style.display = "none";
+  addMsg("user", text); convo.push({role:"user", content:text});
+  var out = addMsg("ai", "");
+  try{
+    var r = await fetch("/api/chat", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({messages:convo})});
+    var data = await r.json();
+    if(!r.ok){ throw {message: data.error || "Request failed"}; }
+    var res = {text: data.text};
+    out.innerHTML = md(res.text); scrollEl.scrollTop = scrollEl.scrollHeight;
+    convo.push({role:"assistant", content:res.text});
+  }catch(e){
+    var msg = (e && e.code === "rate_limited") ? "Too many requests. Wait a moment, then send again."
+            : (e && e.code === "not_granted") ? "Permission was declined. Allow access, then send your message again."
+            : "Something went wrong: " + ((e && (e.message || e.code)) || e);
+    out.innerHTML = ""; var s = document.createElement("span"); s.className = "err"; s.textContent = msg; out.appendChild(s);
+    convo.pop();
+  }finally{ busy = false; btn.disabled = false; inp.focus(); }
+}
+btn.onclick = function(){ send(); };
+inp.addEventListener("keydown", function(e){ if(e.key === "Enter" && !e.shiftKey && !e.isComposing){ e.preventDefault(); send(); } });
+</script>
+</body>
+</html>
